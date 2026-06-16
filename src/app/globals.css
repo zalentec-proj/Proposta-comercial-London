@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --color-zalen-black: #0f1416;
+  --color-zalen-blue: #587b82;
+  --color-zalen-energy: #6366f1;
+  --color-zalen-light: #f4f7f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #0f1416;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 76% -10%, rgba(99, 102, 241, 0.12), transparent 32rem),
+    radial-gradient(circle at 12% 8%, rgba(88, 123, 130, 0.1), transparent 28rem),
+    linear-gradient(180deg, #101719 0%, #0f1416 42%, #0b1012 100%),
+    #0f1416;
+  color: #f4f7f7;
+  font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.45);
+  color: #ffffff;
+}
+
+.brand-grid {
+  background-image:
+    linear-gradient(rgba(244, 247, 247, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 247, 247, 0.022) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.dot-field {
+  background-image: radial-gradient(circle, rgba(99, 102, 241, 0.85) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 70%);
+}
+
+.thin-lines {
+  background-image:
+    linear-gradient(115deg, transparent 0 44%, rgba(88, 123, 130, 0.22) 44% 44.3%, transparent 44.3% 100%),
+    linear-gradient(115deg, transparent 0 58%, rgba(244, 247, 247, 0.08) 58% 58.2%, transparent 58.2% 100%);
+}
+
+.page-ambient {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(88, 123, 130, 0.16), transparent 30rem),
+    radial-gradient(circle at 85% 18%, rgba(99, 102, 241, 0.12), transparent 34rem),
+    linear-gradient(180deg, rgba(15, 20, 22, 0.1), rgba(15, 20, 22, 0.82));
+}
+
+.hero-surface {
+  background:
+    linear-gradient(90deg, rgba(15, 20, 22, 0.95) 0%, rgba(15, 20, 22, 0.72) 42%, rgba(15, 20, 22, 0.42) 100%),
+    linear-gradient(180deg, rgba(15, 20, 22, 0.52) 0%, rgba(15, 20, 22, 0.1) 48%, #0f1416 100%),
+    radial-gradient(circle at 64% 26%, rgba(99, 102, 241, 0.24), transparent 30rem),
+    radial-gradient(circle at 16% 76%, rgba(88, 123, 130, 0.18), transparent 24rem),
+    url("/zalen-abstract-bg.png");
+  background-position: center, center, center, center, center;
+  background-repeat: no-repeat;
+  background-size: cover, cover, cover, cover, cover;
+}
+
+.hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 42%, rgba(99, 102, 241, 0.12), transparent 34rem),
+    linear-gradient(90deg, #0f1416 0%, rgba(15, 20, 22, 0) 10%, rgba(15, 20, 22, 0) 90%, #0f1416 100%);
+}
+
+.hero-surface::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 13rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(15, 20, 22, 0), #0f1416 86%);
+}
+
+.section-surface {
+  background:
+    radial-gradient(circle at var(--surface-x, 76%) var(--surface-y, 24%), var(--surface-glow, rgba(88, 123, 130, 0.08)), transparent 28rem),
+    linear-gradient(180deg, var(--surface-top, rgba(244, 247, 247, 0.018)), var(--surface-bottom, rgba(15, 20, 22, 0)));
+}
+
+.section-surface::before {
+  content: "";
+  position: absolute;
+  inset: 1.5rem 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 20px;
+  background: var(--surface-pattern, transparent);
+  opacity: var(--surface-pattern-opacity, 1);
+}
+
+.surface-panel {
+  --surface-glow: rgba(99, 102, 241, 0.13);
+  --surface-top: rgba(88, 123, 130, 0.05);
+  --surface-bottom: rgba(99, 102, 241, 0.018);
+  --surface-pattern:
+    linear-gradient(110deg, transparent 0 54%, rgba(88, 123, 130, 0.14) 54% 54.15%, transparent 54.15% 100%),
+    linear-gradient(110deg, transparent 0 68%, rgba(244, 247, 247, 0.045) 68% 68.1%, transparent 68.1% 100%);
+}
+
+.surface-dots {
+  --surface-glow: rgba(88, 123, 130, 0.12);
+  --surface-top: rgba(244, 247, 247, 0.012);
+  --surface-bottom: rgba(88, 123, 130, 0.025);
+  --surface-pattern: radial-gradient(circle, rgba(99, 102, 241, 0.28) 1px, transparent 1.4px);
+  --surface-pattern-opacity: 0.16;
+}
+
+.surface-deep {
+  --surface-x: 28%;
+  --surface-y: 42%;
+  --surface-glow: rgba(88, 123, 130, 0.1);
+  --surface-top: rgba(15, 20, 22, 0.18);
+  --surface-bottom: rgba(244, 247, 247, 0.012);
+}
+
+.surface-cta {
+  --surface-x: 78%;
+  --surface-y: 46%;
+  --surface-glow: rgba(99, 102, 241, 0.22);
+  --surface-top: rgba(99, 102, 241, 0.08);
+  --surface-bottom: rgba(88, 123, 130, 0.055);
+  --surface-pattern:
+    radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.18), transparent 22rem),
+    linear-gradient(125deg, transparent 0 56%, rgba(244, 247, 247, 0.08) 56% 56.12%, transparent 56.12% 100%);
+}
+
+.section-content {
+  position: relative;
+  z-index: 1;
+}
+
+.premium-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(145deg, rgba(244, 247, 247, 0.064), rgba(244, 247, 247, 0.022)),
+    rgba(15, 20, 22, 0.54);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+  will-change: transform;
+}
+
+.premium-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(99, 102, 241, 0.2), transparent 10rem),
+    radial-gradient(circle at calc(var(--mouse-x) + 10%) calc(var(--mouse-y) + 8%), rgba(88, 123, 130, 0.18), transparent 12rem);
+  transition: opacity 220ms ease;
+}
+
+.premium-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(244, 247, 247, 0.42), rgba(99, 102, 241, 0.26) 28%, rgba(88, 123, 130, 0.12) 54%, transparent 72%);
+  transition: opacity 220ms ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .premium-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.48);
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.34),
+      0 0 38px rgba(99, 102, 241, 0.12),
+      0 0 28px rgba(88, 123, 130, 0.1);
+  }
+
+  .premium-card:hover::before,
+  .premium-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .premium-card::before {
+    opacity: 0.45;
+    background:
+      radial-gradient(circle at 82% 14%, rgba(99, 102, 241, 0.1), transparent 10rem),
+      radial-gradient(circle at 12% 88%, rgba(88, 123, 130, 0.08), transparent 12rem);
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #0f1416;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
