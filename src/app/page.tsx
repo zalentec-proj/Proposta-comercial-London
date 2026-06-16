@@ -386,20 +386,22 @@ function Section({
   return (
     <motion.section
       id={id}
-      className={`section-surface relative mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:py-24 ${getSectionSurface(id)}`}
+      className={`section-surface relative w-full ${getSectionSurface(id)}`}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-120px" }}
       variants={stagger}
     >
-      <motion.div className="section-content mb-9 max-w-3xl" variants={fadeUp}>
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-[#587B82]">{eyebrow}</p>
-        <h2 className="text-balance text-3xl font-medium text-[#F4F7F7] sm:text-4xl lg:text-5xl">
-          {title}
-        </h2>
-        {text ? <p className="mt-5 text-base leading-7 text-[#F4F7F7]/68 sm:text-lg">{text}</p> : null}
-      </motion.div>
-      <div className="section-content">{children}</div>
+      <div className="section-content mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+        <motion.div className="mb-9 max-w-3xl" variants={fadeUp}>
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-[#587B82]">{eyebrow}</p>
+          <h2 className="text-balance text-3xl font-medium text-[#F4F7F7] sm:text-4xl lg:text-5xl">
+            {title}
+          </h2>
+          {text ? <p className="mt-5 text-base leading-7 text-[#F4F7F7]/68 sm:text-lg">{text}</p> : null}
+        </motion.div>
+        {children}
+      </div>
     </motion.section>
   );
 }
